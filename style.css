@@ -1,0 +1,775 @@
+
+/* =========================
+   1. CSS VARIABLES
+========================= */
+
+:root {
+    --green: #315b3c;
+    --dark-green: #203d2a;
+    --light-green: #eaf1e8;
+    --beige: #f6f3e9;
+    --brown: #a77b52;
+    --white: #ffffff;
+    --text: #444b43;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+}
+
+
+/* =========================
+   2. GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================
+   3. NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.logo span {
+    color: var(--brown);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-link {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--green);
+}
+
+.nav-link.active {
+    border-bottom: 2px solid var(--brown);
+    padding-bottom: 5px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+    color: var(--green);
+}
+
+
+/* =========================
+   4. HERO SECTION
+========================= */
+
+.hero {
+    min-height: 90vh;
+    background:
+        url("https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1920")
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 80px 10%;
+    color: var(--white);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 25, 15, 0.60);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+.subtitle {
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero .subtitle {
+    color: #d9c59c;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero-content > p:not(.subtitle) {
+    max-width: 550px;
+    font-size: 17px;
+    margin-bottom: 30px;
+    color: #eeeeee;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--brown);
+    transform: translateY(-3px);
+}
+
+
+/* =========================
+   5. COMMON SECTIONS
+========================= */
+
+.section {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 50px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    color: var(--dark-green);
+    margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+    color: #777;
+}
+
+
+/* =========================
+   6. ABOUT SECTION
+========================= */
+
+.about {
+    background: var(--beige);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.about-text h3 {
+    color: var(--green);
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    margin-bottom: 18px;
+    color: #666;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--green);
+    font-weight: 700;
+}
+
+
+/* =========================
+   7. ANIMAL CARDS
+========================= */
+
+.animals-section {
+    background: var(--white);
+}
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.animal-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.35s;
+}
+
+.animal-card:hover {
+    transform: translateY(-8px);
+}
+
+.animal-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 23px;
+}
+
+.card-content h3 {
+    font-size: 24px;
+    color: var(--dark-green);
+    margin: 12px 0 8px;
+}
+
+.card-content p {
+    color: #777;
+    font-size: 14px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.endangered {
+    background: #fce5df;
+    color: #a94330;
+}
+
+.vulnerable {
+    background: #fff0d4;
+    color: #92631d;
+}
+
+.status-note {
+    text-align: center;
+    font-size: 12px;
+    color: #777;
+    margin-top: 25px;
+}
+
+
+/* =========================
+   8. THREATS SECTION
+========================= */
+
+.threats-section {
+    background: var(--light-green);
+}
+
+.threat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.threat-card {
+    padding: 30px 20px;
+    background: var(--white);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.threat-card:hover {
+    transform: translateY(-7px);
+}
+
+.threat-card span {
+    font-size: 38px;
+}
+
+.threat-card h3 {
+    color: var(--green);
+    font-size: 21px;
+    margin: 15px 0;
+}
+
+.threat-card p {
+    font-size: 13px;
+    color: #777;
+}
+
+
+/* =========================
+   9. HOW TO HELP
+========================= */
+
+.help-section {
+    background: var(--beige);
+}
+
+.help-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.help-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.help-card:hover {
+    transform: translateY(-7px);
+}
+
+.help-card span {
+    font-size: 36px;
+}
+
+.help-card h3 {
+    color: var(--green);
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.help-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =========================
+   10. GALLERY
+========================= */
+
+.gallery-section {
+    background: var(--white);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 13px;
+    cursor: zoom-in;
+    transition: 0.3s;
+}
+
+.gallery-img:hover {
+    transform: scale(1.03);
+}
+
+
+/* =========================
+   11. LIGHTBOX
+========================= */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    font-size: 40px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* =========================
+   12. CONTACT FORM
+========================= */
+
+.contact-section {
+    background: var(--light-green);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    margin: 15px 0 7px;
+    color: var(--green);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--green);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    margin-top: 20px;
+}
+
+#form-message {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   13. FOOTER
+========================= */
+
+.footer {
+    background: var(--dark-green);
+    color: var(--white);
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.footer .logo {
+    color: white;
+}
+
+.footer p {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #d4dfd3;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--brown);
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 20px;
+}
+
+
+/* =========================
+   14. SCROLL TO TOP
+========================= */
+
+#scroll-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: none;
+    z-index: 900;
+}
+
+#scroll-top.show {
+    display: block;
+}
+
+
+/* =========================
+   15. SCROLL REVEAL
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================
+   16. RESPONSIVE DESIGN
+========================= */
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .threat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .animal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* Mobile Devices */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        box-shadow: var(--shadow);
+    }
+
+    .navbar nav.show {
+        display: flex;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 80vh;
+        padding: 60px 7%;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .animal-grid,
+    .help-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* Small Mobile Devices */
+
+@media (max-width: 480px) {
+
+    .animal-grid,
+    .help-grid,
+    .gallery-grid,
+    .threat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .gallery-img {
+        height: 230px;
+    }
+
+    .contact-form {
+        padding: 22px;
+    }
+
+}
+/* SEO: RESPONSIVE MOBILE DESIGN */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media screen and (max-width: 768px) {
+
+    .section {
+        padding: 60px 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .animal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .threat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .help-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-form {
+        width: 100%;
+    }
+
+}
